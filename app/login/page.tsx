@@ -60,11 +60,11 @@ return (
   <div className="min-h-[80vh] flex justify-center items-center px-4">
     <div className="flex flex-col md:flex-row w-full max-w-5xl shadow-xl rounded-xl overflow-hidden">
 
-      {/* Left Side - Image & Text */}
+
       <div className="md:w-1/2 bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-8 flex flex-col justify-center items-center text-center">
        <div className="relative w-60 md:w-72 h-48 md:h-60 mb-6">
   <Image
-    src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=800"
+    src="/images/about1.jpg"
     alt="Login Illustration"
     fill
     className="rounded-lg shadow-lg object-cover"
@@ -73,15 +73,11 @@ return (
 </div>
 
         <h2 className="text-2xl md:text-3xl font-bold mb-3">
-          Welcome Back 👋
+          Welcome to Next Blog
         </h2>
-        <p className="text-sm md:text-base opacity-90">
-          Login to manage your blogs, explore categories, and stay updated with
-          the latest content.
-        </p>
       </div>
 
-      {/* Right Side - Your Original Login Form */}
+
       <div className="md:w-1/2 flex justify-center items-center bg-white p-6">
         <div className="w-full max-w-sm">
           <form onSubmit={formik.handleSubmit} className="space-y-3">

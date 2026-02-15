@@ -14,15 +14,24 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import { usePathname, useRouter } from "next/navigation";
 import ShareIcon from "@mui/icons-material/Share";
 import EditSquareIcon from "@mui/icons-material/EditSquare";
-import { useState } from "react";
+import { toast } from "react-toastify";
+import React from "react";
 
 export default function BlogCard({ id, title, body, imgUrl }: CardInfo) {
+
+
+  const [mounted, setMounted] = React.useState(false);
+
+React.useEffect(() => {
+  setMounted(true);
+}, []);
+
+
   const router = useRouter();
   const pathname = usePathname();
 
   // sahre
 
-  const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
     const shareData = {
@@ -32,21 +41,20 @@ export default function BlogCard({ id, title, body, imgUrl }: CardInfo) {
     };
 
     try {
-      // If browser supports native share (mobile mostly)
+   
       if (navigator.share) {
         await navigator.share(shareData);
       } else {
-        // Fallback → copy link
+    
         await navigator.clipboard.writeText(shareData.url);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+        toast.success("Link Copied Successfully")
       }
     } catch (error) {
       console.error("Share failed:", error);
     }
   };
 
-  // 
+
 
   const deletePost = async (postId: string) => {
     const response = await fetch(
@@ -96,7 +104,7 @@ export default function BlogCard({ id, title, body, imgUrl }: CardInfo) {
             </Link>
           </CardActionArea>
           <CardActions>
-            {pathname === "/dashboard" && (
+            {mounted && pathname === "/dashboard" && (
               <div className="flex items-center">
                 <Button
                   size="small"

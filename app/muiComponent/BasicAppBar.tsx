@@ -11,18 +11,39 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import Fade from "@mui/material/Fade";
 
-import Link from "next/link";
+
+import {
+  Avatar,
+  ListItemIcon,
+  ListItemText,
+  Divider,
+} from "@mui/material";
+
+import DashboardIcon from "@mui/icons-material/Dashboard";
+import AddIcon from "@mui/icons-material/Add";
+import LogoutIcon from "@mui/icons-material/Logout";
+
+
 import { globalState } from "../app/store";
 import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import { toast } from "react-toastify";
+import Link from "next/link";
 
 export default function ButtonAppBar() {
-  const { isLoggedIn, toggleSidebar, toggleLogin, user, addUser } = globalState(
+
+const [mounted, setMounted] = React.useState(false);
+
+React.useEffect(() => {
+  setMounted(true);
+}, []);
+
+
+  const { isLoggedIn, toggleSidebar, toggleLogin, user } = globalState(
     (state) => state,
   );
 
-  console.log(user);
+
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
@@ -45,15 +66,18 @@ export default function ButtonAppBar() {
     toast.success("Logout Successfully")
   };
 
+    if (!mounted) return null;
+
   return (
     <Box sx={{ flexGrow: 1 }}>
+
       <AppBar position="static">
         <Toolbar>
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             <Link href="/">Next Blog</Link>
           </Typography>
 
-          <div className="hidden sm:flex">
+          <div className="hidden sm:flex items-center">
             <Link href="/">
               <Button
                 color="inherit"
@@ -89,39 +113,60 @@ export default function ButtonAppBar() {
               </Button>
             </Link>
 
-            {isLoggedIn && (
-              <div className="ms-5">
-                <div className="bg-sky-950 h-8 w-8 rounded-full flex justify-center items-center">
-                  <Button
-                    onClick={handleClick}
-                    color="inherit"
-                    sx={{ borderRadius: "100%", width: "2rem" }}
-                  >
-                    {user?.charAt(0).toUpperCase() || "U"}
-                  </Button>
-                </div>
-                <Menu
-                  id="fade-menu"
-                  slotProps={{
-                    list: {
-                      "aria-labelledby": "fade-button",
-                    },
-                  }}
-                  slots={{ transition: Fade }}
-                  anchorEl={anchorEl}
-                  open={open}
-                  onClose={handleClose}
-                >
-                  <Link href="/dashboard">
-                    <MenuItem onClick={handleClose}>Dashboard</MenuItem>
-                  </Link>
-                  <Link href="/create-blog">
-                  <MenuItem onClick={handleClose}>Create Blog</MenuItem>
-                  </Link>
-                  <MenuItem onClick={handleLogout}>Logout</MenuItem>
-                </Menu>
-              </div>
-            )}
+{isLoggedIn && (
+  <div className="ms-5">
+ 
+    <IconButton onClick={handleClick} size="small">
+      <Avatar
+        sx={{
+          bgcolor: "primary.secondary",
+          width: 40,
+          height: 40,
+          fontWeight: 600,
+        }}
+      >
+        {user?.charAt(0).toUpperCase() || "U"}
+      </Avatar>
+    </IconButton>
+
+
+    <Menu
+      anchorEl={anchorEl}
+      open={open}
+      onClose={handleClose}
+    >
+      <Link href="/dashboard" passHref legacyBehavior>
+        <MenuItem onClick={handleClose}>
+          <ListItemIcon>
+            <DashboardIcon fontSize="small" />
+          </ListItemIcon>
+          <ListItemText>Dashboard</ListItemText>
+        </MenuItem>
+      </Link>
+
+      <Link href="/create-blog" passHref legacyBehavior>
+        <MenuItem onClick={handleClose}>
+          <ListItemIcon>
+            <AddIcon fontSize="small" />
+          </ListItemIcon>
+          <ListItemText>Create Blog</ListItemText>
+        </MenuItem>
+      </Link>
+
+      <Divider />
+
+      <MenuItem onClick={handleLogout}>
+        <ListItemIcon>
+          <LogoutIcon fontSize="small" color="error" />
+        </ListItemIcon>
+        <ListItemText sx={{ color: "error.main" }}>
+          Logout
+        </ListItemText>
+      </MenuItem>
+    </Menu>
+  </div>
+)}
+
 
             {!isLoggedIn && pathname !== "/login" && (
               <Link href="/login">
